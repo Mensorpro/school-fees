@@ -1,0 +1,250 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* EMERALD FINANCE - LIGHT MODE */
+  /* Primary: Vibrant Growth Green */
+  --primary: #059669; /* Emerald 600 */
+  --primary-hover: #047857; /* Emerald 700 */
+
+  /* Secondary: Neutral Cool Gray */
+  --secondary: #64748b;
+  --accent: #10b981; /* Emerald 500 */
+
+  /* Backgrounds: Professional & Clean */
+  --background: #f8fafc; /* Slate 50 - Clean Professional Gray */
+  --surface: #ffffff; /* Pure White - High Contrast */
+  --surface-hover: #f1f5f9; /* Slate 100 */
+
+  /* Text: Dark Forest for readability */
+  --text-main: #022c22; /* Emerald 950 - Almost black green */
+  --text-muted: #475569; /* Slate 600 - Darker for visibility */
+  --border: #cbd5e1; /* Slate 300 - Higher contrast borders */
+
+  /* Semantics */
+  --success: #10b981;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+
+  /* Metrics */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  /* Shadows: Soft & Airy */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --shadow-glow: 0 0 0 transparent;
+}
+
+.dark {
+  /* EMERALD FINANCE - DARK MODE */
+  /* Primary: Neon Emerald - High visibility */
+  --primary: #10b981; /* Emerald 500 */
+  --primary-hover: #34d399; /* Emerald 400 */
+
+  /* Backgrounds: Deep Luxurious Forest */
+  --background: #020617; /* Slate 950 - Deep dark */
+  --surface: #0f172a; /* Slate 900 - Card bg */
+  --surface-hover: #1e293b;
+
+  /* Text */
+  --text-main: #f0fdf4; /* Emerald 50 */
+  --text-muted: #94a3b8; /* Slate 400 */
+  --border: #1e293b; /* Slate 800 */
+
+  /* Shadows: Deep & Subtle */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.5);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.5);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text-main);
+  font-family: "Inter", system-ui, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text-main);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Utilities & Components */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Remove number input spinner buttons */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Card: Professional Dashboard Style */
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm); /* Subtle shadow by default */
+}
+
+/* No bouncy hover effects for main UI cards */
+.card-hover:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem 1.25rem; /* Slightly more compact */
+  border-radius: var(--radius-sm);
+  font-weight: 500; /* Less bold */
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid transparent;
+  font-size: 0.875rem; /* 14px standard */
+  line-height: 1.25rem;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: white;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--text-main);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover {
+  background-color: var(--surface-hover);
+  border-color: var(--text-muted);
+}
+
+.btn-danger {
+  color: var(--danger);
+  background-color: rgba(239, 68, 68, 0.1);
+}
+.btn-danger:hover {
+  background-color: rgba(239, 68, 68, 0.2);
+}
+
+.input {
+  background-color: var(--background); /* Darker input bg */
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  padding: 0.625rem 0.875rem;
+  border-radius: var(--radius-sm);
+  width: 100%;
+  font-size: 0.875rem;
+  transition:
+    border-color 0.15s ease-in-out,
+    box-shadow 0.15s ease-in-out;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2); /* Professional focus ring */
+}
+
+/* Table Styles: Modern SaaS Look */
+.table-container {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+thead {
+  background-color: var(--background); /* Distinct header bg */
+  border-bottom: 1px solid var(--border);
+}
+
+th,
+td {
+  padding: 0.75rem 1.5rem;
+  text-align: left;
+}
+
+th {
+  color: var(--text-muted);
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+tr {
+  border-bottom: 1px solid var(--border);
+}
+
+tr:last-child {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background-color: var(--surface-hover);
+}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.badge-danger {
+  background: rgba(239, 68, 68, 0.2);
+  color: var(--danger);
+}
+
+.badge-success {
+  background: rgba(16, 185, 129, 0.2);
+  color: var(--success);
+}
